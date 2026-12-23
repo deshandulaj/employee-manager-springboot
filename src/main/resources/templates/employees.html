@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="header">
+    <h1>Employee Management System</h1>
+    <p>Spring Boot | MySQL | Lombok</p>
+</header>
+
+<main class="container">
+
+    <div class="alert success" th:if="${success}"
+         th:text="${success}"></div>
+
+    <div class="alert error-alert" th:if="${error}"
+         th:text="${error}"></div>
+
+    <section class="card">
+        <h2>Register an Employee</h2>
+
+        <form th:action="@{/employees}"
+              th:object="${employee}"
+              method="post" novalidate>
+
+            <div th:replace="~{fragments :: fields}"></div>
+
+            <button type="submit" class="btn primary">
+                Save Employee
+            </button>
+        </form>
+    </section>
+
+    <section class="card">
+
+        <h2>
+            Registered Employees
+            <span class="count"
+                  th:text="${#lists.size(employees)}">0</span>
+        </h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Department</th>
+                        <th>Salary (LKR)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:if="${#lists.isEmpty(employees)}">
+                        <td colspan="7" class="empty">
+                            No employees registered yet.
+                        </td>
+                    </tr>
+
+                    <tr th:each="e : ${employees}">
+                        <td th:text="${e.id}"></td>
+                        <td th:text="${e.fullName}"></td>
+                        <td th:text="${e.email}"></td>
+                        <td th:text="${e.phone}"></td>
+                        <td th:text="${e.department}"></td>
+                        <td th:text="${e.salary}"></td>
+
+                        <td class="actions">
+
+                            <a class="btn edit"
+                               th:href="@{/employees/{id}/edit(id=${e.id})}">
+                                Edit
+                            </a>
+
+                            <form th:action="@{/employees/{id}/delete(id=${e.id})}"
+                                  method="post"
+                                  onsubmit="return confirm('Delete this employee?');">
+
+                                <button type="submit" class="btn danger">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    BECS 32263 | Lab Sheet 05
+</footer>
+
+</body>
+</html>
